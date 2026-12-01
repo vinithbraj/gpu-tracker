@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GPU Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔲</text></svg>" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark"></span>
+        <span class="brand-title">GPU Tracker</span>
+      </div>
+      <nav class="tabs" role="tablist">
+        <button class="tab is-active" data-view="dashboard" role="tab">Dashboard</button>
+        <button class="tab" data-view="settings" role="tab">Settings</button>
+      </nav>
+      <div class="topbar-actions">
+        <span id="live-status" class="status-pill" title="Last updated">—</span>
+        <button id="refresh-btn" class="btn btn-ghost">↻ Refresh</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <!-- DASHBOARD -->
+    <section id="view-dashboard" class="view">
+      <div class="stat-grid" id="stat-grid"></div>
+      <div id="node-list" class="node-list"></div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section id="view-settings" class="view hidden">
+      <div class="card settings-card">
+        <h2>Add a node</h2>
+        <p class="muted">The username and password are used to run read-only nvidia-smi probes over SSH (with sudo to recover process owners).</p>
+        <form id="add-node-form" class="grid-form">
+          <label>Name<input type="text" name="name" placeholder="e.g. ronan" required /></label>
+          <label>IP address<input type="text" name="ip" placeholder="192.168.100.10" required /></label>
+          <label>Username<input type="text" name="username" placeholder="vraj" required /></label>
+          <label>Password<input type="password" name="password" placeholder="SSH password" required /></label>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Add node</button>
+            <button type="button" id="test-btn" class="btn btn-ghost" disabled>Test connection</button>
+          </div>
+          <p id="form-msg" class="form-msg"></p>
+        </form>
+      </div>
+
+      <div class="card nodes-card">
+        <h2>Monitored nodes</h2>
+        <ul id="nodes-list" class="nodes-list"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer muted">Read-only monitoring · sshpass + nvidia-smi · data stays local</footer>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

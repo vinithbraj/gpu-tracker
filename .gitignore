@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Local state / secrets
+# Private node inventory + credentials — NEVER commit this file
+config/nodes.json
+config/nodes.json.local
+*.tmp
+.DS_Store

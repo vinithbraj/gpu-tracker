@@ -1,0 +1,22 @@
+[Unit]
+Description=GPU Tracker Monitoring Service
+Documentation=file:///opt/gpu_tracker_2/README.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/gpu_tracker_2
+Environment=PYTHONUNBUFFERED=1
+Environment=GPU_TRACKER_PORT=8080
+ExecStart=/opt/gpu_tracker_2/.venv/bin/python /opt/gpu_tracker_2/app.py
+Restart=always
+RestartSec=3
+# Hardening -- the service never needs to be a privileged daemon.
+NoNewPrivileges=true
+ProtectSystem=full
+ReadWritePaths=/opt/gpu_tracker_2/config
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
